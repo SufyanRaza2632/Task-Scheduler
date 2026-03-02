@@ -1,0 +1,10 @@
+23:59:03 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-size  Task_Scheduler.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5924	    108	   1924	   7956	   1f14	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+
+23:59:04 Build Finished. 0 errors, 0 warnings. (took 183ms)
+
