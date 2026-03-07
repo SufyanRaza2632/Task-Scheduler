@@ -19,14 +19,19 @@
 #include <stdint.h>
 #include <stdio.h>
 #include "main.h"
-
+#include "led.h"
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
 #endif
 
 
+uint32_t taskg_tick_count = 0;
+TCB_t user_task_TCB_list[MAX_TASKS];
 
-
+void idle_task(void)
+{
+	while(1);
+}
 void Task_1(void)
 {
 	int counter = 0;
@@ -34,6 +39,11 @@ void Task_1(void)
 	{
 		counter++;
 		printf("This is task1 \n ");
+		led_on(LED_ORANGE);
+		task_delay(125);
+		led_off(LED_ORANGE);
+		task_delay(125);
+
 	}
 }
 void Task_2(void)
@@ -41,8 +51,13 @@ void Task_2(void)
 	int counter = 0;
 	while(1)
 	{
+
 		counter++;
-		printf("This is task2 \n ");
+				printf("This is task2 \n ");
+				led_on(LED_BLUE);
+				task_delay(250);
+				led_off(LED_BLUE);
+				task_delay(250);
 	}
 }
 void Task_3(void)
@@ -52,6 +67,10 @@ void Task_3(void)
 	{
 		counter++;
 		printf("This is task3 \n ");
+		led_on(LED_GREEN);
+		task_delay(500);
+		led_off(LED_GREEN);
+		task_delay(500);
 	}
 }
 void Task_4(void)
@@ -61,21 +80,24 @@ void Task_4(void)
 	{
 		counter++;
 		printf("This is task4 \n ");
+		led_on(LED_RED);
+		task_delay(1000);
+		led_off(LED_RED);
+		task_delay(1000);
 	}
 }
 int main(void)
 {
 
-	current_task = 0;
+	current_task = 1;
+	led_init_all();
 	//Enable the faults for the processor
 	enable_processor_faults();
 	printf(" hi \n");
 	//Initialize the stack for scheduler
 	init_scheduler_stack(SCHED_STACK_START);
-	task_handlers[0] = (uint32_t)Task_1;
-	task_handlers[1] = (uint32_t)Task_2;
-	task_handlers[2] = (uint32_t)Task_3;
-	task_handlers[3] = (uint32_t)Task_4;
+
+
 	//initiallize the stack for tasks
 	init_task_stack();
 	// Configure and enable Systick Exception
@@ -107,6 +129,8 @@ void Configure_Systick_Exception(uint32_t Freq)
 	*Systick_CSRp |= (1<<2 ) ; //processor clock
 
 }
+
+
 __attribute__ ((naked))void init_scheduler_stack(uint32_t stack_start)
 {
 	__asm volatile ("MSR MSP,%0": :"r"(stack_start):);
@@ -140,15 +164,34 @@ __attribute__ ((naked))void init_scheduler_stack(uint32_t stack_start)
  * ********************************************************* */
 void init_task_stack(void)
 {
+	user_task_TCB_list[0].task_handler = idle_task;
+	user_task_TCB_list[1].task_handler = Task_1;
+	user_task_TCB_list[2].task_handler = Task_2;
+	user_task_TCB_list[3].task_handler = Task_3;
+	user_task_TCB_list[4].task_handler = Task_4;
+
+	user_task_TCB_list[0].psp_value = IDLE_STACK_START;
+	user_task_TCB_list[1].psp_value = T1_STACK_START;
+	user_task_TCB_list[2].psp_value = T2_STACK_START;
+	user_task_TCB_list[3].psp_value = T3_STACK_START;
+	user_task_TCB_list[4].psp_value = T4_STACK_START;
+
+
+	user_task_TCB_list[0].current_state = TASK_RUNNING;
+	user_task_TCB_list[1].current_state = TASK_RUNNING;
+	user_task_TCB_list[2].current_state = TASK_RUNNING;
+	user_task_TCB_list[3].current_state = TASK_RUNNING;
+	user_task_TCB_list[4].current_state = TASK_RUNNING;
+
 	uint32_t * pPSP;
 	for (int i =0 ; i< MAX_TASKS; i++)
 	{
-		pPSP =(uint32_t*) psp_of_task[i];
+		pPSP =(uint32_t*) user_task_TCB_list[i].psp_value;
 		pPSP--;
 		*pPSP = XPSR_DUMMY_VAL;   // XPSR Register
 
 		pPSP--;
-		*pPSP= task_handlers[i] ;  // Program  Counter
+		*pPSP= (uint32_t )user_task_TCB_list[i].task_handler ;  // Program  Counter
 
 		pPSP--;
 		*pPSP = 0xFFFFFFFD;         // LR Register   (Return to Thread mode , exception return from PSP  and execution uses PSP)
@@ -159,7 +202,7 @@ void init_task_stack(void)
 		    *pPSP = 0;   //Set Register R0 - R12 to 0
 		}
 
-		psp_of_task[i] = (uint32_t)pPSP;
+		user_task_TCB_list[i].psp_value = (uint32_t)pPSP;
 
 
 	}
@@ -168,12 +211,12 @@ void init_task_stack(void)
 
 uint32_t get_psp_value(void)
 {
-	return psp_of_task[current_task];
+	return user_task_TCB_list[current_task].psp_value;
 }
 
 void save_psp_value(uint32_t current_stack_val)
 {
-	psp_of_task[current_task] = current_stack_val;
+	user_task_TCB_list[current_task].psp_value = current_stack_val;
 }
 __attribute__((naked)) void switch_sp_to_psp(void)
 {
@@ -204,8 +247,43 @@ void enable_processor_faults(void)
 }
 void select_new_task(void)
 {
-	current_task++;
-	current_task %= MAX_TASKS;
+	uint8_t current_task_state = TASK_BLOCKED;
+	for(int i = 0 ; i < MAX_TASKS; i++)
+	{
+		current_task++;
+		current_task %= MAX_TASKS;
+		current_task_state  = user_task_TCB_list[current_task].current_state;
+		if(user_task_TCB_list[current_task].current_state == TASK_RUNNING  && current_task != 0)
+		{
+			break;
+		}
+
+		if ((current_task_state) == TASK_BLOCKED)
+		{
+			current_task = 0;
+		}
+	}
+}
+void schedule_ready_task(void)
+{
+	//pend the PendSV exception
+	//this will start the context switch and select a new task which is ready
+
+	uint32_t* pICSR = (uint32_t*)0xE000ED04;
+
+    *pICSR |= (1<<28);
+
+
+
+}
+void task_delay(uint32_t delay_ticks)
+{
+	if(current_task != 0)
+	{
+		user_task_TCB_list[current_task].block_count = delay_ticks + g_tick_count;
+		user_task_TCB_list[current_task].current_state = TASK_BLOCKED;
+		schedule_ready_task();
+	}
 }
 void MemManage_Handler(void)
 {
@@ -225,48 +303,72 @@ void HardFault_Handler(void)
 {
 	while(1);
 }
-__attribute__((naked)) void SysTick_Handler(void)
+
+void unblock_tasks(void)
 {
-   // Context Switch = save current context and retrieve context for next task
+	for(int i = 0 ; i < MAX_TASKS ; i++)
+	{
+		if (user_task_TCB_list[i].current_state != TASK_RUNNING)
+		{
+			if( user_task_TCB_list[i].block_count == g_tick_count)
+				user_task_TCB_list[i].current_state = TASK_RUNNING;
+		}
+	}
+}
 
-   // Saving context of  current task
+void update_global_tick_counter(void)
+{
+	g_tick_count++;
+}
+__attribute__((naked)) void PendSV_Handler(void)
+{
+	 // Context Switch = save current context and retrieve context for next task
 
-
-
-   // 1. Get Current running task PSP value
-	__asm volatile ("MRS R0,PSP");
-
-   // 2. Store SF2 using this PSP value (R4 to R11)
-	__asm volatile ("STMDB R0!,{R4-R11}");
-
-	__asm volatile ("PUSH {LR}");
-   // 3. Update PSP value
-    __asm volatile ("BL save_psp_value");
-
-   // Retrieving Context for next Task
-
-   // 1. Decide which task to run next
-    __asm volatile("BL select_new_task");
-
-   // 2. Using the Task number retrieve PSP value
-   __asm volatile ("BL get_psp_value");
-
-   // 3. Use this value to retrieve  SF2
-   __asm volatile("LDMIA R0!,{R4-R11}");
-   // 4. Update PSP value
-   __asm volatile ("MSR PSP,R0");
-
-   __asm volatile ("POP {LR}");
-
-   __asm volatile ("BX LR");
+	   // Saving context of  current task
 
 
 
+	   // 1. Get Current running task PSP value
+		__asm volatile ("MRS R0,PSP");
+
+	   // 2. Store SF2 using this PSP value (R4 to R11)
+		__asm volatile ("STMDB R0!,{R4-R11}");
+
+		__asm volatile ("PUSH {LR}");
+	   // 3. Update PSP value
+	    __asm volatile ("BL save_psp_value");
+
+	   // Retrieving Context for next Task
+
+	   // 1. Decide which task to run next
+	    __asm volatile("BL select_new_task");
+
+	   // 2. Using the Task number retrieve PSP value
+	   __asm volatile ("BL get_psp_value");
+
+	   // 3. Use this value to retrieve  SF2
+	   __asm volatile("LDMIA R0!,{R4-R11}");
+	   // 4. Update PSP value
+	   __asm volatile ("MSR PSP,R0");
+
+	   __asm volatile ("POP {LR}");
+
+	   __asm volatile ("BX LR");
+}
+void SysTick_Handler(void)
+{
+	update_global_tick_counter();
+	unblock_tasks();
+
+	//pend the pendsv exception
 
 
 
 
 
+	uint32_t* pICSR = (uint32_t*)0xE000ED04;
+
+    *pICSR |= (1<<28);
 
 
 

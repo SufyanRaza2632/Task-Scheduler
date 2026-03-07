@@ -9,23 +9,26 @@
 #define MAIN_H_
 
 /* Stack Memory Calculation Macros*/
-#define MAX_TASKS            4
+#define MAX_TASKS            5
 #define TASK_STACK_SIZE      1024U
 #define SRAM_START           0x20000000
 #define SRAM_SIZE            ((128) * (1024) )
 #define SRAM_END             ((SRAM_START) + (SRAM_SIZE))
 
-#define T1_STACK_START       SRAM_END
-#define T2_STACK_START	     ((SRAM_END) - (1 * (TASK_STACK_SIZE)))
-#define T3_STACK_START	     ((SRAM_END) - (2 * (TASK_STACK_SIZE)))
-#define T4_STACK_START	     ((SRAM_END) - (3 * (TASK_STACK_SIZE)))
-#define SCHED_STACK_START    ((SRAM_END) - (4 * (TASK_STACK_SIZE)))
+#define IDLE_STACK_START     SRAM_END
+#define T1_STACK_START       ((SRAM_END) - (1 * (TASK_STACK_SIZE)))
+#define T2_STACK_START	     ((SRAM_END) - (2 * (TASK_STACK_SIZE)))
+#define T3_STACK_START	     ((SRAM_END) - (3 * (TASK_STACK_SIZE)))
+#define T4_STACK_START	     ((SRAM_END) - (4 * (TASK_STACK_SIZE)))
+#define SCHED_STACK_START    ((SRAM_END) - (5 * (TASK_STACK_SIZE)))
+
+#define TASK_RUNNING         0x00
+#define TASK_BLOCKED         0xFF
 
 
 //Global variables
-uint32_t psp_of_task[MAX_TASKS] = {T1_STACK_START,T2_STACK_START,T3_STACK_START,T4_STACK_START};
-uint32_t task_handlers[MAX_TASKS];
 uint8_t current_task;
+uint32_t g_tick_count;
 
 // Peripherals defines
 
@@ -46,7 +49,19 @@ void enable_processor_faults(void);
 void switch_sp_to_psp(void);
 uint32_t get_psp_value(void);
 void select_new_task(void);
+void task_delay(uint32_t tick_count);
+void unblock_tasks(void);
+void update_global_tick_counter(void);
+// Struct Definition
 
+typedef struct Task_Control_Block
+{
+	uint32_t psp_value;
+	uint32_t block_count;
+	uint8_t  current_state;
+	void    (*task_handler)(void);
+
+} TCB_t;
 
 
 #endif /* MAIN_H_ */

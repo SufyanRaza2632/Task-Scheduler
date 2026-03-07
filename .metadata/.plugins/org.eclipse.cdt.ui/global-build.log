@@ -1,365 +1,124 @@
-21:40:42 **** Build of configuration Debug for project Task_Scheduler ****
+02:44:57 **** Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
-arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f407vgtx.d" -MT"Startup/startup_stm32f407vgtx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f407vgtx.o" "../Startup/startup_stm32f407vgtx.s"
+arm-none-eabi-gcc "../Src/led.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/led.d" -MT"Src/led.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/led.o"
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
 arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
-../Src/main.c:22:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   22 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'Task_1':
-../Src/main.c:32:17: warning: implicit declaration of function 'printf' [-Wimplicit-function-declaration]
-   32 |                 printf("This is task1 Counter_value = %d \n",counter);
-      |                 ^~~~~~
-../Src/main.c:20:1: note: include '<stdio.h>' or provide a declaration of 'printf'
-   19 | #include <stdint.h>
-  +++ |+#include <stdio.h>
-   20 | 
-../Src/main.c:32:17: warning: incompatible implicit declaration of built-in function 'printf' [-Wbuiltin-declaration-mismatch]
-   32 |                 printf("This is task1 Counter_value = %d \n",counter);
-      |                 ^~~~~~
-../Src/main.c:32:17: note: include '<stdio.h>' or provide a declaration of 'printf'
-../Src/main.c: In function 'Task_2':
-../Src/main.c:41:17: warning: incompatible implicit declaration of built-in function 'printf' [-Wbuiltin-declaration-mismatch]
-   41 |                 printf("This is task2 Counter_value = %d \n",counter);
-      |                 ^~~~~~
-../Src/main.c:41:17: note: include '<stdio.h>' or provide a declaration of 'printf'
-../Src/main.c: In function 'Task_3':
-../Src/main.c:50:17: warning: incompatible implicit declaration of built-in function 'printf' [-Wbuiltin-declaration-mismatch]
-   50 |                 printf("This is task3 Counter_value = %d \n",counter);
-      |                 ^~~~~~
-../Src/main.c:50:17: note: include '<stdio.h>' or provide a declaration of 'printf'
-../Src/main.c: In function 'Task_4':
-../Src/main.c:59:17: warning: incompatible implicit declaration of built-in function 'printf' [-Wbuiltin-declaration-mismatch]
-   59 |                 printf("This is task4 Counter_value = %d \n",counter);
-      |                 ^~~~~~
-../Src/main.c:59:17: note: include '<stdio.h>' or provide a declaration of 'printf'
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-    652	      0	   1568	   2220	    8ac	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-21:41:19 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:23:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   23 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-    652	      0	   1568	   2220	    8ac	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-21:50:51 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:23:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   23 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-    652	      0	   1568	   2220	    8ac	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-20:36:31 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:23:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   23 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:85:9: warning: implicit declaration of function 'Configure_Systick_Exception' [-Wimplicit-function-declaration]
-   85 |         Configure_Systick_Exception(1000);
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c: At top level:
-../Src/main.c:91:6: warning: conflicting types for 'Configure_Systick_Exception'; have 'void(uint32_t)' {aka 'void(long unsigned int)'}
-   91 | void Configure_Systick_Exception(uint32_t Freq)
-      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c:85:9: note: previous implicit declaration of 'Configure_Systick_Exception' with type 'void(uint32_t)' {aka 'void(long unsigned int)'}
-   85 |         Configure_Systick_Exception(1000);
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c: In function 'Configure_Systick_Exception':
-../Src/main.c:97:35: error: 'SYSTICK_CLK' undeclared (first use in this function); did you mean 'SYSTICK_CLK_Hz'?
-   97 |         uint32_t reload_value  = (SYSTICK_CLK/ Freq) -1;
-      |                                   ^~~~~~~~~~~
-      |                                   SYSTICK_CLK_Hz
-../Src/main.c:97:35: note: each undeclared identifier is reported only once for each function it appears in
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
-"make -j8 all" terminated with exit code 2. Build might be incomplete.
-20:36:43 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:23:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   23 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:85:9: warning: implicit declaration of function 'Configure_Systick_Exception' [-Wimplicit-function-declaration]
-   85 |         Configure_Systick_Exception(1000);
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c: At top level:
-../Src/main.c:91:6: warning: conflicting types for 'Configure_Systick_Exception'; have 'void(uint32_t)' {aka 'void(long unsigned int)'}
-   91 | void Configure_Systick_Exception(uint32_t Freq)
-      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c:85:9: note: previous implicit declaration of 'Configure_Systick_Exception' with type 'void(uint32_t)' {aka 'void(long unsigned int)'}
-   85 |         Configure_Systick_Exception(1000);
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c: In function 'Configure_Systick_Exception':
-../Src/main.c:42:39: error: expected ')' before ';' token
-   42 | #define SYSTICK_CLK_Hz       16000000U;
-      |                                       ^
-../Src/main.c:97:35: note: in expansion of macro 'SYSTICK_CLK_Hz'
-   97 |         uint32_t reload_value  = (SYSTICK_CLK_Hz/ Freq) -1;
-      |                                   ^~~~~~~~~~~~~~
-../Src/main.c:97:34: note: to match this '('
-   97 |         uint32_t reload_value  = (SYSTICK_CLK_Hz/ Freq) -1;
-      |                                  ^
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
-"make -j8 all" terminated with exit code 2. Build might be incomplete.
-20:38:49 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:23:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   23 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:85:9: warning: implicit declaration of function 'Configure_Systick_Exception' [-Wimplicit-function-declaration]
-   85 |         Configure_Systick_Exception(1000);
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c: At top level:
-../Src/main.c:91:6: warning: conflicting types for 'Configure_Systick_Exception'; have 'void(uint32_t)' {aka 'void(long unsigned int)'}
-   91 | void Configure_Systick_Exception(uint32_t Freq)
-      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c:85:9: note: previous implicit declaration of 'Configure_Systick_Exception' with type 'void(uint32_t)' {aka 'void(long unsigned int)'}
-   85 |         Configure_Systick_Exception(1000);
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c: In function 'Configure_Systick_Exception':
-../Src/main.c:42:40: error: expected ')' before ';' token
-   42 | #define SYSTICK_CLK_Hz       16000000U ;
-      |                                        ^
-../Src/main.c:97:37: note: in expansion of macro 'SYSTICK_CLK_Hz'
-   97 |         uint32_t reload_value  = ( (SYSTICK_CLK_Hz)/ Freq) - 1;
-      |                                     ^~~~~~~~~~~~~~
-../Src/main.c:97:36: note: to match this '('
-   97 |         uint32_t reload_value  = ( (SYSTICK_CLK_Hz)/ Freq) - 1;
-      |                                    ^
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
-"make -j8 all" terminated with exit code 2. Build might be incomplete.
-20:39:13 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:23:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   23 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:85:9: warning: implicit declaration of function 'Configure_Systick_Exception' [-Wimplicit-function-declaration]
-   85 |         Configure_Systick_Exception(1000);
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c: At top level:
-../Src/main.c:91:6: warning: conflicting types for 'Configure_Systick_Exception'; have 'void(uint32_t)' {aka 'void(long unsigned int)'}
-   91 | void Configure_Systick_Exception(uint32_t Freq)
-      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c:85:9: note: previous implicit declaration of 'Configure_Systick_Exception' with type 'void(uint32_t)' {aka 'void(long unsigned int)'}
-   85 |         Configure_Systick_Exception(1000);
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-    792	      0	   1568	   2360	    938	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-20:40:16 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:23:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   23 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-    792	      0	   1568	   2360	    938	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-21:02:05 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-    792	      0	   1568	   2360	    938	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-17:53:53 **** Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c: In function 'init_scheduler_stack':
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
    24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
       |    ^~~~~~~
-../Src/main.c:31:1: error: expected '=', ',', ';', 'asm' or '__attribute__' before '{' token
-   31 | {
-      | ^
-../Src/main.c:40:1: error: expected '=', ',', ';', 'asm' or '__attribute__' before '{' token
-   40 | {
-      | ^
-../Src/main.c:49:1: error: expected '=', ',', ';', 'asm' or '__attribute__' before '{' token
-   49 | {
-      | ^
-../Src/main.c:58:1: error: expected '=', ',', ';', 'asm' or '__attribute__' before '{' token
-   58 | {
-      | ^
-../Src/main.c:67:1: error: expected '=', ',', ';', 'asm' or '__attribute__' before '{' token
-   67 | {
-      | ^
-../Src/main.c:81:1: error: expected '=', ',', ';', 'asm' or '__attribute__' before '{' token
-   81 | {
-      | ^
-../Src/main.c:99:1: error: expected declaration specifiers before '__attribute__'
-   99 | __attribute__ ((naked))void init_scheduler_stack(uint32_t stack_start)
-      | ^~~~~~~~~~~~~
-../Src/main.c:131:1: error: expected '=', ',', ';', 'asm' or '__attribute__' before '{' token
-  131 | {
-      | ^
-../Src/main.c:143:1: error: expected '=', ',', ';', 'asm' or '__attribute__' before '{' token
-  143 | {
-      | ^
-In file included from ../Src/main.c:21:
-../Src/main.h:37:29: error: old-style parameter declarations in prototyped function definition
-   37 | __attribute__ ((naked))void init_scheduler_stack(uint32_t stack_start)
-      |                             ^~~~~~~~~~~~~~~~~~~~
-../Src/main.c:146: error: expected '{' at end of input
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
-"make -j8 all" terminated with exit code 2. Build might be incomplete.
-17:54:13 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Task_Scheduler.elf
+ 
+arm-none-eabi-size  Task_Scheduler.elf 
+arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
+   text	   data	    bss	    dec	    hex	filename
+   6160	    108	   1924	   8192	   2000	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+Finished building: Task_Scheduler.list
+ 
+02:45:35 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-size  Task_Scheduler.elf 
+   text	   data	    bss	    dec	    hex	filename
+   6160	    108	   1924	   8192	   2000	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+02:46:12 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-size  Task_Scheduler.elf 
+   text	   data	    bss	    dec	    hex	filename
+   6160	    108	   1924	   8192	   2000	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+02:46:31 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-size  Task_Scheduler.elf 
+   text	   data	    bss	    dec	    hex	filename
+   6160	    108	   1924	   8192	   2000	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+02:49:46 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
    24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
       |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:72:9: warning: implicit declaration of function 'init_task_stack' [-Wimplicit-function-declaration]
-   72 |         init_task_stack();
-      |         ^~~~~~~~~~~~~~~
-../Src/main.c: In function 'init_scheduler_stack':
-../Src/main.c:101:40: error: expected ':' or ')' before 'r'
-  101 |         __asm volatile ("MSR MSP,%0: :"r"(stack_start):");
-      |                                        ^
-../Src/main.c: At top level:
-../Src/main.c:130:6: warning: conflicting types for 'init_task_stack'; have 'void(void)'
-  130 | void init_task_stack(void)
-      |      ^~~~~~~~~~~~~~~
-../Src/main.c:72:9: note: previous implicit declaration of 'init_task_stack' with type 'void(void)'
-   72 |         init_task_stack();
-      |         ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Task_Scheduler.elf
+ 
+arm-none-eabi-size  Task_Scheduler.elf 
+arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
+   text	   data	    bss	    dec	    hex	filename
+   6300	    108	   1924	   8332	   208c	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+Finished building: Task_Scheduler.list
+ 
+02:50:47 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Task_Scheduler.elf
+ 
+arm-none-eabi-size  Task_Scheduler.elf 
+arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
+   text	   data	    bss	    dec	    hex	filename
+   6300	    108	   1924	   8332	   208c	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+Finished building: Task_Scheduler.list
+ 
+03:09:36 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
 ../Src/main.c: In function 'init_task_stack':
-../Src/main.c:135:22: warning: assignment to 'uint32_t *' {aka 'long unsigned int *'} from 'uint32_t' {aka 'long unsigned int'} makes pointer from integer without a cast [-Wint-conversion]
-  135 |                 pPSP = psp_of_task[i];
-      |                      ^
-../Src/main.c:137:29: error: 'XPSR_DUMMY_VAL' undeclared (first use in this function)
-  137 |                 *(--pPSP) = XPSR_DUMMY_VAL;
-      |                             ^~~~~~~~~~~~~~
-../Src/main.c:137:29: note: each undeclared identifier is reported only once for each function it appears in
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+../Src/main.c:158:44: warning: assignment to 'void (*)(void)' from 'long unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+  158 |         user_task_TCB_list[0].task_handler = (uint32_t)Task_1;
+      |                                            ^
+../Src/main.c:159:44: warning: assignment to 'void (*)(void)' from 'long unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+  159 |         user_task_TCB_list[1].task_handler = (uint32_t)Task_2;
+      |                                            ^
+../Src/main.c:160:44: warning: assignment to 'void (*)(void)' from 'long unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+  160 |         user_task_TCB_list[2].task_handler = (uint32_t)Task_3;
+      |                                            ^
+../Src/main.c:161:44: warning: assignment to 'void (*)(void)' from 'long unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+  161 |         user_task_TCB_list[3].task_handler = (uint32_t)Task_4;
+      |                                            ^
+../Src/main.c:182:42: error: '(TCB_t *)&user_task_TCB_list' is a pointer; did you mean to use '->'?
+  182 |                 *pPSP= user_task_TCB_list.task_handler ;  // Program  Counter
+      |                                          ^
+      |                                          ->
+make: *** [Src/subdir.mk:28: Src/main.o] Error 1
 "make -j8 all" terminated with exit code 2. Build might be incomplete.
-17:54:40 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+03:09:56 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
    24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
       |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:72:9: warning: implicit declaration of function 'init_task_stack' [-Wimplicit-function-declaration]
-   72 |         init_task_stack();
-      |         ^~~~~~~~~~~~~~~
-../Src/main.c: In function 'init_scheduler_stack':
-../Src/main.c:101:40: error: expected ':' or ')' before 'r'
-  101 |         __asm volatile ("MSR MSP,%0: :"r"(stack_start):");
-      |                                        ^
-../Src/main.c: At top level:
-../Src/main.c:130:6: warning: conflicting types for 'init_task_stack'; have 'void(void)'
-  130 | void init_task_stack(void)
-      |      ^~~~~~~~~~~~~~~
-../Src/main.c:72:9: note: previous implicit declaration of 'init_task_stack' with type 'void(void)'
-   72 |         init_task_stack();
-      |         ^~~~~~~~~~~~~~~
 ../Src/main.c: In function 'init_task_stack':
-../Src/main.c:135:22: warning: assignment to 'uint32_t *' {aka 'long unsigned int *'} from 'uint32_t' {aka 'long unsigned int'} makes pointer from integer without a cast [-Wint-conversion]
-  135 |                 pPSP = psp_of_task[i];
-      |                      ^
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
-"make -j8 all" terminated with exit code 2. Build might be incomplete.
-17:55:44 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:72:9: warning: implicit declaration of function 'init_task_stack' [-Wimplicit-function-declaration]
-   72 |         init_task_stack();
-      |         ^~~~~~~~~~~~~~~
-../Src/main.c: In function 'init_scheduler_stack':
-../Src/main.c:101:40: error: expected ':' or ')' before 'r'
-  101 |         __asm volatile ("MSR MSP,%0: :"r"(stack_start):");
-      |                                        ^
-../Src/main.c: At top level:
-../Src/main.c:130:6: warning: conflicting types for 'init_task_stack'; have 'void(void)'
-  130 | void init_task_stack(void)
-      |      ^~~~~~~~~~~~~~~
-../Src/main.c:72:9: note: previous implicit declaration of 'init_task_stack' with type 'void(void)'
-   72 |         init_task_stack();
-      |         ^~~~~~~~~~~~~~~
-../Src/main.c: In function 'init_task_stack':
-../Src/main.c:135:22: warning: assignment to 'uint32_t *' {aka 'long unsigned int *'} from 'uint32_t' {aka 'long unsigned int'} makes pointer from integer without a cast [-Wint-conversion]
-  135 |                 pPSP = psp_of_task[i];
-      |                      ^
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
-"make -j8 all" terminated with exit code 2. Build might be incomplete.
-17:57:50 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:72:9: warning: implicit declaration of function 'init_task_stack' [-Wimplicit-function-declaration]
-   72 |         init_task_stack();
-      |         ^~~~~~~~~~~~~~~
-../Src/main.c: At top level:
-../Src/main.c:130:6: warning: conflicting types for 'init_task_stack'; have 'void(void)'
-  130 | void init_task_stack(void)
-      |      ^~~~~~~~~~~~~~~
-../Src/main.c:72:9: note: previous implicit declaration of 'init_task_stack' with type 'void(void)'
-   72 |         init_task_stack();
-      |         ^~~~~~~~~~~~~~~
-../Src/main.c: In function 'init_task_stack':
-../Src/main.c:135:22: warning: assignment to 'uint32_t *' {aka 'long unsigned int *'} from 'uint32_t' {aka 'long unsigned int'} makes pointer from integer without a cast [-Wint-conversion]
-  135 |                 pPSP = psp_of_task[i];
+../Src/main.c:158:44: warning: assignment to 'void (*)(void)' from 'long unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+  158 |         user_task_TCB_list[0].task_handler = (uint32_t)Task_1;
+      |                                            ^
+../Src/main.c:159:44: warning: assignment to 'void (*)(void)' from 'long unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+  159 |         user_task_TCB_list[1].task_handler = (uint32_t)Task_2;
+      |                                            ^
+../Src/main.c:160:44: warning: assignment to 'void (*)(void)' from 'long unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+  160 |         user_task_TCB_list[2].task_handler = (uint32_t)Task_3;
+      |                                            ^
+../Src/main.c:161:44: warning: assignment to 'void (*)(void)' from 'long unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+  161 |         user_task_TCB_list[3].task_handler = (uint32_t)Task_4;
+      |                                            ^
+../Src/main.c:182:22: warning: assignment to 'uint32_t' {aka 'long unsigned int'} from 'void (*)(void)' makes integer from pointer without a cast [-Wint-conversion]
+  182 |                 *pPSP= user_task_TCB_list[i].task_handler ;  // Program  Counter
       |                      ^
 arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 Finished building target: Task_Scheduler.elf
@@ -367,43 +126,20 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5220	    108	   1916	   7244	   1c4c	Task_Scheduler.elf
+   6368	     92	   1972	   8432	   20f0	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-17:59:15 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:72:25: error: expected expression before 'void'
-   72 |         init_task_stack(void);
-      |                         ^~~~
-../Src/main.c:72:9: error: too many arguments to function 'init_task_stack'
-   72 |         init_task_stack(void);
-      |         ^~~~~~~~~~~~~~~
-In file included from ../Src/main.c:21:
-../Src/main.h:39:6: note: declared here
-   39 | void init_task_stack(void);
-      |      ^~~~~~~~~~~~~~~
-../Src/main.c: In function 'init_task_stack':
-../Src/main.c:135:22: warning: assignment to 'uint32_t *' {aka 'long unsigned int *'} from 'uint32_t' {aka 'long unsigned int'} makes pointer from integer without a cast [-Wint-conversion]
-  135 |                 pPSP = psp_of_task[i];
-      |                      ^
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
-"make -j8 all" terminated with exit code 2. Build might be incomplete.
-19:28:40 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+03:10:21 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
    24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
       |    ^~~~~~~
 ../Src/main.c: In function 'init_task_stack':
-../Src/main.c:135:22: warning: assignment to 'uint32_t *' {aka 'long unsigned int *'} from 'uint32_t' {aka 'long unsigned int'} makes pointer from integer without a cast [-Wint-conversion]
-  135 |                 pPSP = psp_of_task[i];
+../Src/main.c:182:22: warning: assignment to 'uint32_t' {aka 'long unsigned int'} from 'void (*)(void)' makes integer from pointer without a cast [-Wint-conversion]
+  182 |                 *pPSP= user_task_TCB_list[i].task_handler ;  // Program  Counter
       |                      ^
 arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 Finished building target: Task_Scheduler.elf
@@ -411,43 +147,33 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5220	    108	   1916	   7244	   1c4c	Task_Scheduler.elf
+   6368	     92	   1972	   8432	   20f0	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-19:29:13 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-   5224	    108	   1916	   7248	   1c50	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-19:36:53 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+03:10:59 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
    24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
       |    ^~~~~~~
 ../Src/main.c: In function 'init_task_stack':
-../Src/main.c:151:17: error: 'psp_of_tasks' undeclared (first use in this function); did you mean 'psp_of_task'?
-  151 |                 psp_of_tasks[i] = *pPSP;
-      |                 ^~~~~~~~~~~~
-      |                 psp_of_task
-../Src/main.c:151:17: note: each undeclared identifier is reported only once for each function it appears in
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
-"make -j8 all" terminated with exit code 2. Build might be incomplete.
-19:37:18 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+../Src/main.c:182:22: warning: assignment to 'uint32_t' {aka 'long unsigned int'} from 'uint32_t *' {aka 'long unsigned int *'} makes integer from pointer without a cast [-Wint-conversion]
+  182 |                 *pPSP= (uint32_t *)user_task_TCB_list[i].task_handler ;  // Program  Counter
+      |                      ^
+arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Task_Scheduler.elf
+ 
+arm-none-eabi-size  Task_Scheduler.elf 
+arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
+   text	   data	    bss	    dec	    hex	filename
+   6368	     92	   1972	   8432	   20f0	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+Finished building: Task_Scheduler.list
+ 
+03:11:21 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -459,199 +185,210 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5432	    108	   1916	   7456	   1d20	Task_Scheduler.elf
+   6368	     92	   1972	   8432	   20f0	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-19:49:20 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+03:12:41 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Task_Scheduler.elf
+ 
+arm-none-eabi-size  Task_Scheduler.elf 
+arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
+   text	   data	    bss	    dec	    hex	filename
+   6368	     92	   1972	   8432	   20f0	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+Finished building: Task_Scheduler.list
+ 
+03:23:50 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 In file included from ../Src/main.c:21:
-../Src/main.h:43:1: warning: parameter names (without types) in function declaration
-   43 | void enable_processor_faults(viod);
-      | ^~~~
+../Src/main.h:21: warning: "T3_STACK_START" redefined
+   21 | #define T3_STACK_START       ((SRAM_END) - (3 * (TASK_STACK_SIZE)))
+      | 
+../Src/main.h:20: note: this is the location of the previous definition
+   20 | #define T3_STACK_START       ((SRAM_END) - (2 * (TASK_STACK_SIZE)))
+      | 
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
    24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
       |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:84:9: warning: implicit declaration of function 'switch_sp_to_psp' [-Wimplicit-function-declaration]
-   84 |         switch_sp_to_psp();
-      |         ^~~~~~~~~~~~~~~~
-../Src/main.c:85:9: warning: implicit declaration of function 'task1'; did you mean 'Task_1'? [-Wimplicit-function-declaration]
-   85 |         task1();
-      |         ^~~~~
-      |         Task_1
-../Src/main.c: In function 'get_psp_value':
-../Src/main.c:168:27: warning: 'return' with a value, in function returning void [-Wreturn-type]
-  168 |         return psp_of_task[current_task];
-      |                ~~~~~~~~~~~^~~~~~~~~~~~~~
-../Src/main.c:166:6: note: declared here
-  166 | void get_psp_value(void)
-      |      ^~~~~~~~~~~~~
-../Src/main.c: At top level:
-../Src/main.c:170:6: warning: conflicting types for 'switch_sp_to_psp'; have 'void(void)'
-  170 | void switch_sp_to_psp(void)
-      |      ^~~~~~~~~~~~~~~~
-../Src/main.c:84:9: note: previous implicit declaration of 'switch_sp_to_psp' with type 'void(void)'
-   84 |         switch_sp_to_psp();
-      |         ^~~~~~~~~~~~~~~~
-../Src/main.c: In function 'enable_processor_faults':
-../Src/main.c:181:27: error: 'USAGEFAULT_ENABLE' undeclared (first use in this function)
-  181 |         *pSHCSR |=  ((1 <<USAGEFAULT_ENABLE) |(1 <<MEMMANAGEMENTFAULT_ENABLE) | (1 <<BUSFAULT_ENABLE));
-      |                           ^~~~~~~~~~~~~~~~~
-../Src/main.c:181:27: note: each undeclared identifier is reported only once for each function it appears in
-../Src/main.c:181:52: error: 'MEMMANAGEMENTFAULT_ENABLE' undeclared (first use in this function)
-  181 |         *pSHCSR |=  ((1 <<USAGEFAULT_ENABLE) |(1 <<MEMMANAGEMENTFAULT_ENABLE) | (1 <<BUSFAULT_ENABLE));
-      |                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~
-../Src/main.c:181:86: error: 'BUSFAULT_ENABLE' undeclared (first use in this function)
-  181 |         *pSHCSR |=  ((1 <<USAGEFAULT_ENABLE) |(1 <<MEMMANAGEMENTFAULT_ENABLE) | (1 <<BUSFAULT_ENABLE));
-      |                                                                                      ^~~~~~~~~~~~~~~
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+../Src/main.c:28:1: warning: data definition has no type or storage class
+   28 | g_tick_count = 0;
+      | ^~~~~~~~~~~~
+../Src/main.c:28:1: warning: type defaults to 'int' in declaration of 'g_tick_count' [-Wimplicit-int]
+../Src/main.c:28:1: error: conflicting types for 'g_tick_count'; have 'int'
+../Src/main.h:31:10: note: previous declaration of 'g_tick_count' with type 'uint32_t' {aka 'long unsigned int'}
+   31 | uint32_t g_tick_count;
+      |          ^~~~~~~~~~~~
+../Src/main.c: In function 'init_task_stack':
+../Src/main.c:171:43: error: 'T2_STACK_START' undeclared (first use in this function); did you mean 'T1_STACK_START'?
+  171 |         user_task_TCB_list[2].psp_value = T2_STACK_START;
+      |                                           ^~~~~~~~~~~~~~
+      |                                           T1_STACK_START
+../Src/main.c:171:43: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Src/subdir.mk:28: Src/main.o] Error 1
 "make -j8 all" terminated with exit code 2. Build might be incomplete.
-19:50:01 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+03:24:22 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+../Src/main.c:28:1: warning: data definition has no type or storage class
+   28 | g_tick_count = 0;
+      | ^~~~~~~~~~~~
+../Src/main.c:28:1: warning: type defaults to 'int' in declaration of 'g_tick_count' [-Wimplicit-int]
+../Src/main.c:28:1: error: conflicting types for 'g_tick_count'; have 'int'
+In file included from ../Src/main.c:21:
+../Src/main.h:31:10: note: previous declaration of 'g_tick_count' with type 'uint32_t' {aka 'long unsigned int'}
+   31 | uint32_t g_tick_count;
+      |          ^~~~~~~~~~~~
+make: *** [Src/subdir.mk:28: Src/main.o] Error 1
+"make -j8 all" terminated with exit code 2. Build might be incomplete.
+03:25:16 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Task_Scheduler.elf
+ 
+arm-none-eabi-size  Task_Scheduler.elf 
+arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
+   text	   data	    bss	    dec	    hex	filename
+   6420	     92	   1988	   8500	   2134	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+Finished building: Task_Scheduler.list
+ 
+03:27:56 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Task_Scheduler.elf
+ 
+arm-none-eabi-size  Task_Scheduler.elf 
+arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
+   text	   data	    bss	    dec	    hex	filename
+   6420	     92	   1988	   8500	   2134	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+Finished building: Task_Scheduler.list
+ 
+23:36:00 **** Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 In file included from ../Src/main.c:21:
-../Src/main.h:45:1: warning: parameter names (without types) in function declaration
-   45 | void enable_processor_faults(viod);
-      | ^~~~
+../Src/main.h:54:1: warning: data definition has no type or storage class
+   54 | update_global_tick_counter();
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~
+../Src/main.h:54:1: warning: type defaults to 'int' in declaration of 'update_global_tick_counter' [-Wimplicit-int]
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
    24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
       |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:84:9: warning: implicit declaration of function 'switch_sp_to_psp' [-Wimplicit-function-declaration]
-   84 |         switch_sp_to_psp();
-      |         ^~~~~~~~~~~~~~~~
-../Src/main.c:85:9: warning: implicit declaration of function 'task1'; did you mean 'Task_1'? [-Wimplicit-function-declaration]
-   85 |         task1();
-      |         ^~~~~
-      |         Task_1
-../Src/main.c: In function 'get_psp_value':
-../Src/main.c:168:27: warning: 'return' with a value, in function returning void [-Wreturn-type]
-  168 |         return psp_of_task[current_task];
-      |                ~~~~~~~~~~~^~~~~~~~~~~~~~
-../Src/main.c:166:6: note: declared here
-  166 | void get_psp_value(void)
-      |      ^~~~~~~~~~~~~
+../Src/main.c: In function 'select_new_task':
+../Src/main.c:257:30: warning: statement with no effect [-Wunused-value]
+  257 |                 current_task % MAX_TASKS;
+../Src/main.c:258:57: error: subscripted value is neither array nor pointer nor vector
+  258 |                 current_task_state  = current_task_state[current_task]
+      |                                                         ^
+../Src/main.c:258:71: error: expected ';' before 'if'
+  258 |                 current_task_state  = current_task_state[current_task]
+      |                                                                       ^
+      |                                                                       ;
+  259 |                 if(user_task_TCB_list[current_task].current_state == TASK_RUNNING  && current_task != 0)
+      |                 ~~                                                     
+../Src/main.c:253:17: warning: variable 'current_task_state' set but not used [-Wunused-but-set-variable]
+  253 |         uint8_t current_task_state = TASK_BLOCKED;
+      |                 ^~~~~~~~~~~~~~~~~~
 ../Src/main.c: At top level:
-../Src/main.c:170:6: warning: conflicting types for 'switch_sp_to_psp'; have 'void(void)'
-  170 | void switch_sp_to_psp(void)
-      |      ^~~~~~~~~~~~~~~~
-../Src/main.c:84:9: note: previous implicit declaration of 'switch_sp_to_psp' with type 'void(void)'
-   84 |         switch_sp_to_psp();
-      |         ^~~~~~~~~~~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Src/main.o: in function `main':
-D:/Training/STM32/STM32_projects/Task_Scheduler/Task_Scheduler/Debug/../Src/main.c:85:(.text.main+0x3c): undefined reference to `task1'
-collect2.exe: error: ld returned 1 exit status
-make: *** [makefile:63: Task_Scheduler.elf] Error 1
+../Src/main.c:301:6: error: conflicting types for 'update_global_tick_counter'; have 'void(void)'
+  301 | void update_global_tick_counter(void)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+../Src/main.h:54:1: note: previous declaration of 'update_global_tick_counter' with type 'int()'
+   54 | update_global_tick_counter();
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~
+../Src/main.c:305:23: warning: return type defaults to 'int' [-Wimplicit-int]
+  305 | __attribute__((naked))PendSV_Handler(void)
+      |                       ^~~~~~~~~~~~~~
+make: *** [Src/subdir.mk:28: Src/main.o] Error 1
 "make -j8 all" terminated with exit code 2. Build might be incomplete.
-19:50:28 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+23:36:32 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-In file included from ../Src/main.c:21:
-../Src/main.h:45:1: warning: parameter names (without types) in function declaration
-   45 | void enable_processor_faults(viod);
-      | ^~~~
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
    24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
       |    ^~~~~~~
-../Src/main.c: In function 'main':
-../Src/main.c:84:9: warning: implicit declaration of function 'switch_sp_to_psp' [-Wimplicit-function-declaration]
-   84 |         switch_sp_to_psp();
-      |         ^~~~~~~~~~~~~~~~
-../Src/main.c: In function 'get_psp_value':
-../Src/main.c:168:27: warning: 'return' with a value, in function returning void [-Wreturn-type]
-  168 |         return psp_of_task[current_task];
-      |                ~~~~~~~~~~~^~~~~~~~~~~~~~
-../Src/main.c:166:6: note: declared here
-  166 | void get_psp_value(void)
-      |      ^~~~~~~~~~~~~
+../Src/main.c: In function 'select_new_task':
+../Src/main.c:257:30: warning: statement with no effect [-Wunused-value]
+  257 |                 current_task % MAX_TASKS;
+../Src/main.c:258:57: error: subscripted value is neither array nor pointer nor vector
+  258 |                 current_task_state  = current_task_state[current_task]
+      |                                                         ^
+../Src/main.c:258:71: error: expected ';' before 'if'
+  258 |                 current_task_state  = current_task_state[current_task]
+      |                                                                       ^
+      |                                                                       ;
+  259 |                 if(user_task_TCB_list[current_task].current_state == TASK_RUNNING  && current_task != 0)
+      |                 ~~                                                     
+../Src/main.c:253:17: warning: variable 'current_task_state' set but not used [-Wunused-but-set-variable]
+  253 |         uint8_t current_task_state = TASK_BLOCKED;
+      |                 ^~~~~~~~~~~~~~~~~~
 ../Src/main.c: At top level:
-../Src/main.c:170:6: warning: conflicting types for 'switch_sp_to_psp'; have 'void(void)'
-  170 | void switch_sp_to_psp(void)
-      |      ^~~~~~~~~~~~~~~~
-../Src/main.c:84:9: note: previous implicit declaration of 'switch_sp_to_psp' with type 'void(void)'
-   84 |         switch_sp_to_psp();
-      |         ^~~~~~~~~~~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-   5540	    108	   1924	   7572	   1d94	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-19:51:14 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'get_psp_value':
-../Src/main.c:168:27: warning: 'return' with a value, in function returning void [-Wreturn-type]
-  168 |         return psp_of_task[current_task];
-      |                ~~~~~~~~~~~^~~~~~~~~~~~~~
-../Src/main.c:166:6: note: declared here
-  166 | void get_psp_value(void)
-      |      ^~~~~~~~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-   5540	    108	   1924	   7572	   1d94	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-19:51:56 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-   5540	    108	   1924	   7572	   1d94	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-20:12:56 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'switch_sp_to_psp':
-../Src/main.c:182:18: warning: unused variable 'Control_reg_val' [-Wunused-variable]
-  182 |         uint32_t Control_reg_val;
-      |                  ^~~~~~~~~~~~~~~
-C:\Users\sufya\AppData\Local\Temp\ccQH9Aet.s: Assembler messages:
-C:\Users\sufya\AppData\Local\Temp\ccQH9Aet.s:613: Error: ARM register expected -- `bx get_psp_value'
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+../Src/main.c:305:23: warning: return type defaults to 'int' [-Wimplicit-int]
+  305 | __attribute__((naked))PendSV_Handler(void)
+      |                       ^~~~~~~~~~~~~~
+make: *** [Src/subdir.mk:28: Src/main.o] Error 1
 "make -j8 all" terminated with exit code 2. Build might be incomplete.
-20:13:14 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+23:37:10 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
    24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
       |    ^~~~~~~
-C:\Users\sufya\AppData\Local\Temp\ccpSEEJf.s: Assembler messages:
-C:\Users\sufya\AppData\Local\Temp\ccpSEEJf.s:613: Error: ARM register expected -- `bx get_psp_value'
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+../Src/main.c: In function 'select_new_task':
+../Src/main.c:258:57: error: subscripted value is neither array nor pointer nor vector
+  258 |                 current_task_state  = current_task_state[current_task];
+      |                                                         ^
+../Src/main.c: At top level:
+../Src/main.c:305:23: warning: return type defaults to 'int' [-Wimplicit-int]
+  305 | __attribute__((naked))PendSV_Handler(void)
+      |                       ^~~~~~~~~~~~~~
+make: *** [Src/subdir.mk:28: Src/main.o] Error 1
 "make -j8 all" terminated with exit code 2. Build might be incomplete.
-20:13:55 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+23:37:43 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+../Src/main.c:305:23: warning: return type defaults to 'int' [-Wimplicit-int]
+  305 | __attribute__((naked))PendSV_Handler(void)
+      |                       ^~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Task_Scheduler.elf
+ 
+arm-none-eabi-size  Task_Scheduler.elf 
+arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
+   text	   data	    bss	    dec	    hex	filename
+   6676	     92	   1988	   8756	   2234	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+Finished building: Task_Scheduler.list
+ 
+23:38:10 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -663,38 +400,33 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5592	    108	   1924	   7624	   1dc8	Task_Scheduler.elf
+   6676	     92	   1988	   8756	   2234	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-21:56:18 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+23:38:40 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-size  Task_Scheduler.elf 
+   text	   data	    bss	    dec	    hex	filename
+   6676	     92	   1988	   8756	   2234	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+23:46:50 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
    24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
       |    ^~~~~~~
-../Src/main.c:171:1: error: unknown type name 'voif'; did you mean 'void'?
-  171 | voif save_psp_value(uint32_t current_stack_val)
-      | ^~~~
-      | void
-../Src/main.c: In function 'save_psp_value':
-../Src/main.c:174:1: warning: control reaches end of non-void function [-Wreturn-type]
-  174 | }
-      | ^
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+../Src/main.c:282:6: error: redefinition of 'task_delay'
+  282 | void task_delay(uint32_t delay_ticks)
+      |      ^~~~~~~~~~
+../Src/main.c:132:6: note: previous definition of 'task_delay' with type 'void(uint32_t)' {aka 'void(long unsigned int)'}
+  132 | void task_delay(uint32_t tick_count)
+      |      ^~~~~~~~~~
+make: *** [Src/subdir.mk:28: Src/main.o] Error 1
 "make -j8 all" terminated with exit code 2. Build might be incomplete.
-21:56:29 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-C:\Users\sufya\AppData\Local\Temp\ccb2q2v6.s: Assembler messages:
-C:\Users\sufya\AppData\Local\Temp\ccb2q2v6.s:905: Error: bad instruction `r0!,{R4-R11}'
-make: *** [Src/subdir.mk:25: Src/main.o] Error 1
-"make -j8 all" terminated with exit code 2. Build might be incomplete.
-21:57:19 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+23:48:06 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -706,54 +438,19 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5692	    108	   1924	   7724	   1e2c	Task_Scheduler.elf
+   6744	     92	   1988	   8824	   2278	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-21:57:47 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-21:58:17 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+23:48:13 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-size  Task_Scheduler.elf 
    text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
+   6744	     92	   1988	   8824	   2278	Task_Scheduler.elf
 Finished building: default.size.stdout
  
-21:59:10 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-21:59:37 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-21:59:55 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:07:05 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+23:54:13 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -765,26 +462,12 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
+   6736	     92	   1988	   8816	   2270	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-22:07:17 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:07:40 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:12:55 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+23:55:41 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -796,117 +479,19 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
+   6740	     92	   1988	   8820	   2274	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-22:13:02 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+23:57:10 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-size  Task_Scheduler.elf 
    text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
+   6740	     92	   1988	   8820	   2274	Task_Scheduler.elf
 Finished building: default.size.stdout
  
-22:14:16 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:18:21 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'init_task_stack':
-../Src/main.c:147:17: warning: value computed is not used [-Wunused-value]
-  147 |                 *pPSP--;
-      |                 ^~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-   5772	    108	   1924	   7804	   1e7c	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-22:20:04 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'init_task_stack':
-../Src/main.c:146:22: warning: assignment to 'uint32_t *' {aka 'long unsigned int *'} from 'uint32_t' {aka 'long unsigned int'} makes pointer from integer without a cast [-Wint-conversion]
-  146 |                 pPSP = psp_of_task[i];
-      |                      ^
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-   5768	    108	   1924	   7800	   1e78	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-22:20:49 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5768	    108	   1924	   7800	   1e78	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:21:19 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5768	    108	   1924	   7800	   1e78	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:21:32 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5768	    108	   1924	   7800	   1e78	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:22:30 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5768	    108	   1924	   7800	   1e78	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:23:47 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-../Src/main.c: In function 'init_task_stack':
-../Src/main.c:146:22: warning: assignment to 'uint32_t *' {aka 'long unsigned int *'} from 'uint32_t' {aka 'long unsigned int'} makes pointer from integer without a cast [-Wint-conversion]
-  146 |                 pPSP = psp_of_task[i];
-      |                      ^
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-   5972	    108	   1924	   8004	   1f44	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-22:24:42 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:00:42 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -918,40 +503,19 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5976	    108	   1924	   8008	   1f48	Task_Scheduler.elf
+   6744	     92	   1988	   8824	   2278	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-22:27:49 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:00:47 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-size  Task_Scheduler.elf 
    text	   data	    bss	    dec	    hex	filename
-   5976	    108	   1924	   8008	   1f48	Task_Scheduler.elf
+   6744	     92	   1988	   8824	   2278	Task_Scheduler.elf
 Finished building: default.size.stdout
  
-22:33:07 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5976	    108	   1924	   8008	   1f48	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:33:33 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5976	    108	   1924	   8008	   1f48	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:34:35 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5976	    108	   1924	   8008	   1f48	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:37:37 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:01:48 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -963,26 +527,12 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5984	    108	   1924	   8016	   1f50	Task_Scheduler.elf
+   6728	     92	   1988	   8808	   2268	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-22:38:01 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5984	    108	   1924	   8016	   1f50	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:38:52 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5984	    108	   1924	   8016	   1f50	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:44:29 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:07:43 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -994,19 +544,12 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5980	    108	   1924	   8012	   1f4c	Task_Scheduler.elf
+   6736	     92	   1988	   8816	   2270	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-22:46:06 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5980	    108	   1924	   8012	   1f4c	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:48:06 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:08:35 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -1018,19 +561,12 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5976	    108	   1924	   8008	   1f48	Task_Scheduler.elf
+   6752	     92	   1988	   8832	   2280	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-22:49:00 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5976	    108	   1924	   8008	   1f48	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:50:07 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:09:25 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -1042,19 +578,19 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5964	    108	   1924	   7996	   1f3c	Task_Scheduler.elf
+   6752	     92	   1988	   8832	   2280	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-22:51:02 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:11:34 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-size  Task_Scheduler.elf 
    text	   data	    bss	    dec	    hex	filename
-   5964	    108	   1924	   7996	   1f3c	Task_Scheduler.elf
+   6752	     92	   1988	   8832	   2280	Task_Scheduler.elf
 Finished building: default.size.stdout
  
-22:53:21 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:15:56 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -1066,26 +602,12 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5968	    108	   1924	   8000	   1f40	Task_Scheduler.elf
+   6720	     92	   1988	   8800	   2260	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-22:54:24 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5968	    108	   1924	   8000	   1f40	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:55:31 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5968	    108	   1924	   8000	   1f40	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-22:58:32 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:20:39 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -1097,12 +619,19 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5968	    108	   1924	   8000	   1f40	Task_Scheduler.elf
+   6720	     92	   1988	   8800	   2260	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-22:59:15 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:20:42 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+make -j8 all 
+arm-none-eabi-size  Task_Scheduler.elf 
+   text	   data	    bss	    dec	    hex	filename
+   6720	     92	   1988	   8800	   2260	Task_Scheduler.elf
+Finished building: default.size.stdout
+ 
+00:23:10 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -1114,12 +643,12 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5964	    108	   1924	   7996	   1f3c	Task_Scheduler.elf
+   6720	     92	   1988	   8800	   2260	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-23:02:12 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:25:10 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -1131,12 +660,12 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5964	    108	   1924	   7996	   1f3c	Task_Scheduler.elf
+   6744	     92	   1988	   8824	   2278	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
  
-23:02:53 **** Incremental Build of configuration Debug for project Task_Scheduler ****
+00:25:56 **** Incremental Build of configuration Debug for project Task_Scheduler ****
 make -j8 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 ../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
@@ -1148,66 +677,8 @@ Finished building target: Task_Scheduler.elf
 arm-none-eabi-size  Task_Scheduler.elf 
 arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
    text	   data	    bss	    dec	    hex	filename
-   5968	    108	   1924	   8000	   1f40	Task_Scheduler.elf
+   6744	     92	   1988	   8824	   2278	Task_Scheduler.elf
 Finished building: default.size.stdout
  
 Finished building: Task_Scheduler.list
- 
-23:07:09 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-   5968	    108	   1924	   8000	   1f40	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-23:10:04 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-   5904	    108	   1924	   7936	   1f00	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-23:58:48 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F407G_DISC1 -DSTM32F4 -DSTM32F407VGTx -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:24:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
-   24 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-      |    ^~~~~~~
-arm-none-eabi-gcc -o "Task_Scheduler.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Training\STM32\STM32_projects\Task_Scheduler\Task_Scheduler\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Task_Scheduler.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: Task_Scheduler.elf
- 
-arm-none-eabi-size  Task_Scheduler.elf 
-arm-none-eabi-objdump -h -S Task_Scheduler.elf  > "Task_Scheduler.list"
-   text	   data	    bss	    dec	    hex	filename
-   5924	    108	   1924	   7956	   1f14	Task_Scheduler.elf
-Finished building: default.size.stdout
- 
-Finished building: Task_Scheduler.list
- 
-23:59:03 **** Incremental Build of configuration Debug for project Task_Scheduler ****
-make -j8 all 
-arm-none-eabi-size  Task_Scheduler.elf 
-   text	   data	    bss	    dec	    hex	filename
-   5924	    108	   1924	   7956	   1f14	Task_Scheduler.elf
-Finished building: default.size.stdout
  
